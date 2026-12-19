@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>WWPlayer 自定义徽章包 · 音视频流匹配与标签去重参考演示</title>
+  <title>Media Badge Matcher · 音视频流自定义徽章匹配与标签去重演示</title>
   <style>
     :root {
       --bg: #0b0e14;
@@ -116,7 +116,7 @@
     .col-before { color: #fca5a5; }
     .col-after { color: var(--green); }
 
-    /* WWPlayer-style Resource Card */
+    /* Media Player Resource Card */
     .ww-card {
       background: linear-gradient(180deg, #232834 0%, #191d26 100%);
       border: 1.5px solid rgba(255, 255, 255, 0.09);
@@ -227,9 +227,9 @@
 <body>
 <div class="container">
   <header>
-    <h1>WWPlayer 自定义徽章包 · 音视频流元数据匹配与标签去重参考演示</h1>
+    <h1>Media Badge Matcher · 音视频流自定义徽章匹配与标签去重演示</h1>
     <p class="sub">
-      对比「仅匹配 <code>MediaSource.Name</code> 标题」与「合成 <code>Name + Path 基名 + Container + MediaStreams</code> + 原子探针自动隐藏重复灰标签」的实际渲染效果。零硬编码 <code>id / groupId</code>，通杀所有 Nuvio / Fusion 社区徽章包。
+      面向 Emby / Jellyfin / 现代影音播放器的通用徽章匹配参考方案：对比「仅匹配 <code>MediaSource.Name</code> 标题」与「合成 <code>Name + Path 基名 + Container + MediaStreams</code> + 原子探针自动隐藏重复灰标签」的渲染效果。零硬编码 <code>id / groupId</code>，兼容所有 Nuvio / Fusion 社区徽章包。
     </p>
     <div class="toolbar">
       <label>
@@ -415,11 +415,11 @@ function renderAll() {
   const dedupRes = document.getElementById("dedupResToggle").checked;
 
   const html = REPRO_CASES.map(c => {
-    const before = WWBadgeMatcher.evaluateMediaSource(c.mediaSource, currentPack, {
+    const before = MediaBadgeMatcher.evaluateMediaSource(c.mediaSource, currentPack, {
       includeStreams: false,
       deduplicatePills: false
     });
-    const after = WWBadgeMatcher.evaluateMediaSource(c.mediaSource, currentPack, {
+    const after = MediaBadgeMatcher.evaluateMediaSource(c.mediaSource, currentPack, {
       includeStreams: true,
       deduplicatePills: dedup,
       deduplicateResolution: dedupRes
@@ -467,8 +467,8 @@ function renderSandbox() {
     const ms = JSON.parse(raw);
     const dedup = document.getElementById("dedupToggle").checked;
     const dedupRes = document.getElementById("dedupResToggle").checked;
-    const before = WWBadgeMatcher.evaluateMediaSource(ms, currentPack, { includeStreams: false, deduplicatePills: false });
-    const after = WWBadgeMatcher.evaluateMediaSource(ms, currentPack, { includeStreams: true, deduplicatePills: dedup, deduplicateResolution: dedupRes });
+    const before = MediaBadgeMatcher.evaluateMediaSource(ms, currentPack, { includeStreams: false, deduplicatePills: false });
+    const after = MediaBadgeMatcher.evaluateMediaSource(ms, currentPack, { includeStreams: true, deduplicatePills: dedup, deduplicateResolution: dedupRes });
     mount.innerHTML = `
       <div class="compare-grid">
         <div>

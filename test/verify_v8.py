@@ -32,11 +32,11 @@ def main():
               for (const [packName, pack] of Object.entries(packs)) {
                 out[packName] = {};
                 for (const c of cases) {
-                  const titleOnly = window.WWBadgeMatcher.evaluateMediaSource(c.mediaSource, pack, {
+                  const titleOnly = window.MediaBadgeMatcher.evaluateMediaSource(c.mediaSource, pack, {
                     includeStreams: false,
                     deduplicatePills: false
                   });
-                  const full = window.WWBadgeMatcher.evaluateMediaSource(c.mediaSource, pack, {
+                  const full = window.MediaBadgeMatcher.evaluateMediaSource(c.mediaSource, pack, {
                     includeStreams: true,
                     deduplicatePills: true
                   });

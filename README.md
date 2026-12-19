@@ -1,8 +1,8 @@
-# WWPlayer 自定义徽章包 · 音视频流元数据匹配与标签去重参考实现
+# Media Badge Matcher · 音视频流自定义徽章匹配与标签去重参考实现
 
-> **👉 在线交互演示页（无需下载，点开即测）：[https://redeasney.github.io/wwplayer-badge-demo/](https://redeasney.github.io/wwplayer-badge-demo/)**
+> **👉 在线交互演示页（无需下载，点开即测）：[https://redeasney.github.io/media-badge-matcher/](https://redeasney.github.io/media-badge-matcher/)**
 
-本仓库整理了 WWPlayer 在接入第三方 Nuvio / Fusion 协议自定义徽章包（`badges.json`，如 `CineBadges`、`Epx-Badge`、`NardBadges`）时遇到的 **真实 Emby 媒体库边界复现用例**，以及一套 **零硬编码 `id / groupId` 的轻量参考实现**（约 150 行纯函数，可 5 分钟移植到 C# / Dart / Rust / TypeScript）。
+本仓库面向 **Emby / Jellyfin / Plex 客户端及现代桌面与移动端影音播放器**，整理了在接入第三方 Nuvio / Fusion 协议自定义徽章包（`badges.json`，如 `CineBadges`、`Epx-Badge`、`NardBadges`）时常见的 **真实媒体库边界复现用例**，以及一套 **零硬编码 `id / groupId` 的轻量通用参考实现**（约 150 行无依赖纯函数，可轻松移植至 C# / Dart / Rust / Swift / TypeScript）。
 
 ![Before vs After 对比预览](./preview-before-after.png)
 

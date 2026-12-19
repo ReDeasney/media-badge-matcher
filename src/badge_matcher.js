@@ -1,7 +1,8 @@
 /**
- * WWPlayer / Emby / Jellyfin Custom Badge Matcher — Reference Implementation
+ * Media Stream Custom Badge Matcher — Reference Implementation
  *
- * Solves 3 real-world compatibility challenges for Nuvio / Fusion `badges.json` packs:
+ * Bridges structured media server metadata (Emby / Jellyfin / Plex `MediaSourceInfo`)
+ * with community regex badge packs (Nuvio / Fusion `badges.json`):
  *   1. Synthesizes a clean single-line haystack from Emby/Jellyfin `MediaSourceInfo`
  *      (`Name` + sanitized `Path` basename + `Container` + `MediaStreams`),
  *      skipping attached cover-art video streams (`mjpeg`/`png`), URL query tokens (`?sign=...`),
@@ -16,7 +17,7 @@
   if (typeof module === "object" && module.exports) {
     module.exports = factory();
   } else {
-    root.WWBadgeMatcher = factory();
+    root.MediaBadgeMatcher = factory();
   }
 })(typeof self !== "undefined" ? self : this, function () {
   "use strict";
