@@ -1,0 +1,203 @@
+[
+  {
+    "id": "uhd-breaking-bad",
+    "server": "UHD",
+    "show": "绝命毒师 S01E01",
+    "note": "标题仅含 2160p / WEBrip / .mkv，其余 hevc / 10bit / SDR / 24fps / eac3 / 5.1 全在 MediaStreams 中",
+    "stats": "8.93 Mbps · 24 fps · 3.89 GB",
+    "mediaSource": {
+      "Name": "绝命毒师 - S01E01 - 第 1 集 - 2160p - WEBrip.mkv",
+      "Path": "绝命毒师 - S01E01 - 第 1 集 - 2160p - WEBrip.mkv",
+      "Protocol": "File",
+      "Container": "mkv",
+      "MediaStreams": [
+        {
+          "Type": "Video",
+          "Codec": "hevc",
+          "Profile": "Main 10",
+          "Width": 3840,
+          "Height": 2160,
+          "BitDepth": 10,
+          "VideoRange": "SDR",
+          "VideoRangeType": "SDR",
+          "RealFrameRate": 23.976025
+        },
+        {
+          "Type": "Audio",
+          "Codec": "eac3",
+          "DisplayTitle": "English - DD5.1 - eac3 - Default",
+          "ChannelLayout": "5.1(side)",
+          "Channels": 6,
+          "Language": "eng",
+          "IsDefault": true
+        },
+        {
+          "Type": "Subtitle",
+          "Codec": "ass",
+          "DisplayTitle": "简体中文-ASS_R3-官方字幕 - chi",
+          "Language": "chi"
+        }
+      ]
+    }
+  },
+  {
+    "id": "moyunge-breaking-bad",
+    "server": "墨云阁",
+    "show": "绝命毒师 S01E01",
+    "note": "标题被服务器精简为「1080p • 28.8Mbps」，无封装与编码词；流信息含 1920x1080 / SDR / mkv / h264 / dts-hd ma / 5.1 / 24fps",
+    "stats": "28.8 Mbps · 24 fps · 11.68 GB",
+    "mediaSource": {
+      "Name": "1080p • 28.8Mbps",
+      "Path": "/media/tv/Breaking.Bad/S01E01.mkv",
+      "Protocol": "File",
+      "Container": "mkv",
+      "MediaStreams": [
+        {
+          "Type": "Video",
+          "Codec": "h264",
+          "Profile": "High",
+          "Width": 1920,
+          "Height": 1080,
+          "BitDepth": 8,
+          "VideoRange": "SDR",
+          "VideoRangeType": "SDR",
+          "RealFrameRate": 23.976
+        },
+        {
+          "Type": "Audio",
+          "Codec": "dts",
+          "Profile": "DTS-HD MA",
+          "Channels": 6,
+          "ChannelLayout": "5.1",
+          "Language": "eng",
+          "IsDefault": true
+        }
+      ]
+    }
+  },
+  {
+    "id": "lewa-breaking-bad",
+    "server": "乐蛙",
+    "show": "绝命毒师 S01E01",
+    "note": "显示名无 .mkv 与 AC3，Http 路径带 .mkv.cas?sign=... 签名参数，流信息含 mkv / SDR / hevc / 10bit / 24fps / ac3 5.1",
+    "stats": "9.59 Mbps · 24 fps · 3.89 GB",
+    "mediaSource": {
+      "Name": "绝命毒师 (2008) {tmdbid=1396} S01E01 2160p.WEBRip.x265. - _ () 10bit-cXcY@FRDS",
+      "Path": "http://10.0.0.10:5243/d/ChinaMobile1/Breaking.Bad.S01E01.2008.2160p.WEBrip.x265.10bit.AC3@FRDS.mkv.cas?sign=rbrLAjcP82J4z4fvGwxDG1w1tPrCYmCS9NSPDrOz_4M=:0",
+      "Protocol": "Http",
+      "Container": "mkv",
+      "MediaStreams": [
+        {
+          "Type": "Video",
+          "Codec": "hevc",
+          "Profile": "Main 10",
+          "Width": 3840,
+          "Height": 2160,
+          "BitDepth": 10,
+          "VideoRange": "SDR",
+          "VideoRangeType": "SDR",
+          "RealFrameRate": 24.0
+        },
+        {
+          "Type": "Audio",
+          "Codec": "ac3",
+          "Channels": 6,
+          "ChannelLayout": "5.1",
+          "Language": "eng",
+          "IsDefault": true
+        }
+      ]
+    }
+  },
+  {
+    "id": "xiatian-breaking-bad",
+    "server": "夏天",
+    "show": "绝命毒师 S01E01",
+    "note": "纯中文标题不含任何规格词（仅靠标题匹配为 0 枚徽章！），全部依赖流信息 1920x1080 / SDR / mp4 / h264 / aac 2.0 / 24fps",
+    "stats": "6.42 Mbps · 24 fps · 2.62 GB",
+    "mediaSource": {
+      "Name": "绝命毒师 - S01E01 - 第 1 集",
+      "Path": "/movies/绝命毒师/S01E01.mp4",
+      "Protocol": "File",
+      "Container": "mp4",
+      "MediaStreams": [
+        {
+          "Type": "Video",
+          "Codec": "h264",
+          "Width": 1920,
+          "Height": 1080,
+          "BitDepth": 8,
+          "VideoRange": "SDR",
+          "VideoRangeType": "SDR",
+          "RealFrameRate": 23.976
+        },
+        {
+          "Type": "Audio",
+          "Codec": "aac",
+          "Channels": 2,
+          "ChannelLayout": "stereo",
+          "Language": "eng",
+          "IsDefault": true
+        },
+        {
+          "Type": "Video",
+          "Codec": "mjpeg",
+          "Width": 600,
+          "Height": 900,
+          "Comment": "Embedded Poster Cover Art (must be ignored!)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "zhenying-dexter-cinemascope",
+    "server": "臻影Ultra",
+    "show": "嗜血法医：杀魔复生 S02E08",
+    "note": "2.00:1 宽银幕裁切 4K（3840x1920，高度 < 2160 易被单纯按高度判断误标为 2K）+ DOVIWithHDR10 Profile 8.1 + EAC3 Atmos",
+    "stats": "24.3 Mbps · 24 fps · 9.45 GB",
+    "mediaSource": {
+      "Name": "嗜血法医：杀魔复生 - S02E08 - 第 8 集 - WEB-DL",
+      "Path": "/tv/Dexter.Resurrection/S02E08.WEB-DL.mkv",
+      "Protocol": "File",
+      "Container": "mkv",
+      "MediaStreams": [
+        {
+          "Type": "Video",
+          "Codec": "hevc",
+          "Profile": "Main 10",
+          "Width": 3840,
+          "Height": 1920,
+          "BitDepth": 10,
+          "VideoRange": "HDR",
+          "VideoRangeType": "DOVIWithHDR10",
+          "VideoDoViTitle": "Dolby Vision Profile 8.1 (HDR10)",
+          "DvProfile": 8.1,
+          "RealFrameRate": 23.976
+        },
+        {
+          "Type": "Audio",
+          "Codec": "eac3",
+          "Profile": "Dolby Digital Plus + Dolby Atmos",
+          "Channels": 6,
+          "ChannelLayout": "5.1",
+          "Language": "eng",
+          "IsDefault": true
+        }
+      ]
+    }
+  },
+  {
+    "id": "leguan-strm-faceoff",
+    "server": "乐观 (STRM 云盘)",
+    "show": "变脸 (1997)",
+    "note": "未入库探测的 .strm 快捷方式（MediaStreams 为空），容器为 strm，内层文件名含 2160p H.265 DTS-HD 5.1 .mkv —— 应保留灰底 STRM 提醒并点亮内层 MKV 徽章",
+    "stats": "-- Mbps · -- fps · -- GB",
+    "mediaSource": {
+      "Name": "变脸.1997 [2160p H.265 DTS-HD 5.1].mkv.(cas)",
+      "Path": "/strm/movies/变脸.1997 [2160p H.265 DTS-HD 5.1].mkv.(cas).strm",
+      "Protocol": "Http",
+      "Container": "strm",
+      "MediaStreams": []
+    }
+  }
+]

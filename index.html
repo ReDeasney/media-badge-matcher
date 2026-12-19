@@ -1,0 +1,520 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>WWPlayer 自定义徽章包 · 音视频流匹配与标签去重参考演示</title>
+  <style>
+    :root {
+      --bg: #0b0e14;
+      --panel: #131822;
+      --card: #1b202c;
+      --card-border: rgba(255, 255, 255, 0.08);
+      --accent: #38bdf8;
+      --green: #34d399;
+      --amber: #fbbf24;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: radial-gradient(circle at 20% 0%, #172033 0%, var(--bg) 55%);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif;
+      line-height: 1.55;
+      padding: 32px 24px 64px;
+    }
+    .container { max-width: 1320px; margin: 0 auto; }
+    header {
+      background: rgba(19, 24, 34, 0.85);
+      border: 1px solid var(--card-border);
+      border-radius: 18px;
+      padding: 24px 28px;
+      margin-bottom: 22px;
+    }
+    h1 { font-size: 22px; font-weight: 700; letter-spacing: 0.01em; }
+    .sub { color: var(--muted); font-size: 14px; margin-top: 6px; }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px solid var(--card-border);
+    }
+    .toolbar label {
+      font-size: 13px;
+      color: #cbd5e1;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      cursor: pointer;
+    }
+    select, input[type="text"] {
+      background: #0f131c;
+      color: var(--text);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 9px;
+      padding: 7px 12px;
+      font-size: 13px;
+    }
+    input[type="text"] { width: 380px; max-width: 100%; }
+    button {
+      background: var(--accent);
+      color: #06121e;
+      font-weight: 700;
+      font-size: 13px;
+      border: none;
+      border-radius: 9px;
+      padding: 7px 14px;
+      cursor: pointer;
+    }
+    button:hover { opacity: 0.92; }
+    .status-pill {
+      font-size: 12px;
+      color: var(--green);
+      background: rgba(52, 211, 153, 0.12);
+      border: 1px solid rgba(52, 211, 153, 0.3);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-left: auto;
+    }
+
+    .case-block {
+      background: rgba(19, 24, 34, 0.72);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      padding: 18px 22px;
+      margin-bottom: 18px;
+    }
+    .case-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .case-title { font-size: 16px; font-weight: 700; color: #f8fafc; }
+    .case-note { font-size: 13px; color: var(--muted); }
+    .compare-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    @media (max-width: 860px) {
+      .compare-grid { grid-template-columns: 1fr; }
+    }
+    .col-label {
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .col-before { color: #fca5a5; }
+    .col-after { color: var(--green); }
+
+    /* WWPlayer-style Resource Card */
+    .ww-card {
+      background: linear-gradient(180deg, #232834 0%, #191d26 100%);
+      border: 1.5px solid rgba(255, 255, 255, 0.09);
+      border-radius: 16px;
+      padding: 15px 16px 13px;
+      min-height: 134px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .ww-card.after {
+      border-color: rgba(56, 189, 248, 0.45);
+      box-shadow: 0 6px 22px rgba(0, 0, 0, 0.32);
+    }
+    .ww-tags {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+    }
+    .pill-res {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: #ffffff;
+      color: #0b0e14;
+      font-weight: 800;
+      font-size: 13px;
+      padding: 3px 11px;
+      border-radius: 999px;
+      height: 26px;
+    }
+    .pill-gray {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: rgba(255, 255, 255, 0.14);
+      color: #f1f5f9;
+      font-weight: 700;
+      font-size: 12px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      height: 26px;
+    }
+    .custom-badge {
+      height: 23px;
+      width: auto;
+      object-fit: contain;
+      vertical-align: middle;
+    }
+    .ww-footer {
+      margin-top: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      color: #94a3b8;
+    }
+    .ww-server {
+      font-size: 14px;
+      font-weight: 700;
+      color: #f8fafc;
+    }
+    .haystack-box {
+      margin-top: 10px;
+      background: #0c1017;
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: 9px;
+      padding: 8px 12px;
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 12px;
+      color: #cbd5e1;
+      word-break: break-all;
+    }
+    .haystack-box span.k { color: var(--accent); font-weight: 700; }
+    details { margin-top: 8px; font-size: 12px; color: var(--muted); }
+    details summary { cursor: pointer; user-select: none; }
+    pre {
+      margin-top: 6px;
+      background: #0b0e14;
+      padding: 10px 12px;
+      border-radius: 8px;
+      overflow-x: auto;
+      color: #cbd5e1;
+      font-size: 12px;
+    }
+    .sandbox {
+      margin-top: 28px;
+      background: rgba(19, 24, 34, 0.9);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      border-radius: 16px;
+      padding: 20px 24px;
+    }
+    textarea {
+      width: 100%;
+      height: 190px;
+      margin-top: 10px;
+      background: #0b0e14;
+      color: #e2e8f0;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 10px;
+      padding: 12px;
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 12.5px;
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>WWPlayer 自定义徽章包 · 音视频流元数据匹配与标签去重参考演示</h1>
+    <p class="sub">
+      对比「仅匹配 <code>MediaSource.Name</code> 标题」与「合成 <code>Name + Path 基名 + Container + MediaStreams</code> + 原子探针自动隐藏重复灰标签」的实际渲染效果。零硬编码 <code>id / groupId</code>，通杀所有 Nuvio / Fusion 社区徽章包。
+    </p>
+    <div class="toolbar">
+      <label>
+        徽章包预设：
+        <select id="packSelect">
+          <option value="https://cdn.jsdelivr.net/gh/ReDeasney/bandages@c3581bf/cdn/Signature.json">CineBadges · Signature (210 枚 / 含 SDR & 封装格式)</option>
+          <option value="https://cdn.jsdelivr.net/gh/ReDeasney/bandages@c3581bf/cdn/Glass.json">CineBadges · Glass (210 枚)</option>
+          <option value="https://cdn.jsdelivr.net/gh/ReDeasney/bandages@c3581bf/cdn/Pixel.json">CineBadges · Pixel (210 枚)</option>
+          <option value="https://raw.githubusercontent.com/6otho/Epx-Badge/refs/heads/main/badges.json">Epx-Badge (31 枚 / 含 SDR、无 MKV)</option>
+          <option value="https://raw.githubusercontent.com/vowl313/NardBadges/refs/heads/main/NardBadges_Slim.json">NardBadges Slim (含 SDR、无 MKV)</option>
+        </select>
+      </label>
+      <input type="text" id="customUrl" placeholder="或粘贴任意 badges.json 链接..." />
+      <button id="loadBtn">加载徽章包</button>
+      <label>
+        <input type="checkbox" id="dedupToggle" checked />
+        自动隐藏已覆盖的动态范围 / 封装格式灰标签（原子探针法）
+      </label>
+      <label>
+        <input type="checkbox" id="dedupResToggle" />
+        同时隐藏白底分辨率胶囊
+      </label>
+      <span class="status-pill" id="statusPill">正在加载徽章包...</span>
+    </div>
+  </header>
+
+  <div id="casesMount"></div>
+
+  <section class="sandbox">
+    <h2 style="font-size:16px;">交互测试沙盒：粘贴任意 Emby / Jellyfin <code>MediaSource</code> JSON</h2>
+    <p class="sub">修改下方 JSON 任意字段（如 <code>Container</code>、<code>VideoRangeType</code>、<code>Width</code>/<code>Height</code>、<code>Codec</code>），实时预览匹配结果与灰标签去重行为：</p>
+    <textarea id="sandboxInput"></textarea>
+    <div id="sandboxMount" style="margin-top:14px;"></div>
+  </section>
+</div>
+
+<script src="src/badge_matcher.js"></script>
+<script>
+const REPRO_CASES = [
+  {
+    id: "uhd-breaking-bad",
+    server: "UHD",
+    show: "绝命毒师 S01E01",
+    note: "标题仅含 2160p / WEBrip / .mkv，其余 hevc / 10bit / SDR / 24fps / eac3 / 5.1 / 中字 全在 MediaStreams 中",
+    stats: "8.93 Mbps   24 fps   3.89 GB",
+    mediaSource: {
+      Name: "绝命毒师 - S01E01 - 第 1 集 - 2160p - WEBrip.mkv",
+      Path: "绝命毒师 - S01E01 - 第 1 集 - 2160p - WEBrip.mkv",
+      Protocol: "File",
+      Container: "mkv",
+      MediaStreams: [
+        { Type: "Video", Codec: "hevc", Profile: "Main 10", Width: 3840, Height: 2160, BitDepth: 10, VideoRange: "SDR", VideoRangeType: "SDR", RealFrameRate: 23.976025 },
+        { Type: "Audio", Codec: "eac3", DisplayTitle: "English - DD5.1 - eac3 - Default", ChannelLayout: "5.1(side)", Channels: 6, Language: "eng", IsDefault: true },
+        { Type: "Subtitle", Codec: "ass", DisplayTitle: "简体中文-ASS_R3-官方字幕 - chi", Language: "chi" }
+      ]
+    }
+  },
+  {
+    id: "lewa-breaking-bad",
+    server: "乐蛙",
+    show: "绝命毒师 S01E01",
+    note: "显示名无 .mkv 与 AC3，Http 路径带 .mkv.cas?sign=... 签名参数；流信息含 mkv / SDR / hevc / 10bit / 24fps / ac3 5.1",
+    stats: "9.59 Mbps   24 fps   3.89 GB",
+    mediaSource: {
+      Name: "绝命毒师 (2008) {tmdbid=1396} S01E01 2160p.WEBRip.x265. - _ () 10bit-cXcY@FRDS",
+      Path: "http://10.0.0.10:5243/d/ChinaMobile1/Breaking.Bad.S01E01.2008.2160p.WEBrip.x265.10bit.AC3@FRDS.mkv.cas?sign=rbrLAjcP82J4z4fvGwxDG1w1tPrCYmCS9NSPDrOz_4M=:0",
+      Protocol: "Http",
+      Container: "mkv",
+      MediaStreams: [
+        { Type: "Video", Codec: "hevc", Profile: "Main 10", Width: 3840, Height: 2160, BitDepth: 10, VideoRange: "SDR", VideoRangeType: "SDR", RealFrameRate: 24.0 },
+        { Type: "Audio", Codec: "ac3", Channels: 6, ChannelLayout: "5.1", Language: "eng", IsDefault: true }
+      ]
+    }
+  },
+  {
+    id: "xiatian-breaking-bad",
+    server: "夏天",
+    show: "绝命毒师 S01E01",
+    note: "纯中文标题不含任何规格词（仅靠标题匹配为 0 枚徽章！），全部依赖流信息 1920x1080 / SDR / mp4 / h264 / aac 2.0 / 24fps（并自动跳过 600x900 mjpeg 封面流）",
+    stats: "6.42 Mbps   24 fps   2.62 GB",
+    mediaSource: {
+      Name: "绝命毒师 - S01E01 - 第 1 集",
+      Path: "/movies/绝命毒师/S01E01.mp4",
+      Protocol: "File",
+      Container: "mp4",
+      MediaStreams: [
+        { Type: "Video", Codec: "h264", Width: 1920, Height: 1080, BitDepth: 8, VideoRange: "SDR", VideoRangeType: "SDR", RealFrameRate: 23.976 },
+        { Type: "Audio", Codec: "aac", Channels: 2, ChannelLayout: "stereo", Language: "eng", IsDefault: true },
+        { Type: "Video", Codec: "mjpeg", Width: 600, Height: 900 }
+      ]
+    }
+  },
+  {
+    id: "moyunge-breaking-bad",
+    server: "墨云阁",
+    show: "绝命毒师 S01E01",
+    note: "标题被精简为「1080p • 28.8Mbps」，流信息含 1920x1080 / SDR / mkv / h264 / DTS-HD MA 5.1 / 24fps",
+    stats: "28.8 Mbps   24 fps   11.68 GB",
+    mediaSource: {
+      Name: "1080p • 28.8Mbps",
+      Path: "/media/tv/Breaking.Bad/S01E01.mkv",
+      Protocol: "File",
+      Container: "mkv",
+      MediaStreams: [
+        { Type: "Video", Codec: "h264", Profile: "High", Width: 1920, Height: 1080, BitDepth: 8, VideoRange: "SDR", VideoRangeType: "SDR", RealFrameRate: 23.976 },
+        { Type: "Audio", Codec: "dts", Profile: "DTS-HD MA", Channels: 6, ChannelLayout: "5.1", Language: "eng", IsDefault: true }
+      ]
+    }
+  },
+  {
+    id: "zhenying-dexter-cinemascope",
+    server: "臻影Ultra",
+    show: "嗜血法医：杀魔复生 S02E08",
+    note: "2.00:1 宽银幕裁切 4K（3840x1920，高度 < 2160 需按宽高双维度判定为 4K 而非 2K）+ DOVIWithHDR10 Profile 8.1 + EAC3 Atmos",
+    stats: "24.3 Mbps   24 fps   9.45 GB",
+    mediaSource: {
+      Name: "嗜血法医：杀魔复生 - S02E08 - 第 8 集 - WEB-DL",
+      Path: "/tv/Dexter.Resurrection/S02E08.WEB-DL.mkv",
+      Protocol: "File",
+      Container: "mkv",
+      MediaStreams: [
+        { Type: "Video", Codec: "hevc", Profile: "Main 10", Width: 3840, Height: 1920, BitDepth: 10, VideoRange: "HDR", VideoRangeType: "DOVIWithHDR10", VideoDoViTitle: "Dolby Vision Profile 8.1 (HDR10)", DvProfile: 8.1, RealFrameRate: 23.976 },
+        { Type: "Audio", Codec: "eac3", Profile: "Dolby Digital Plus + Dolby Atmos", Channels: 6, ChannelLayout: "5.1", Language: "eng", IsDefault: true }
+      ]
+    }
+  },
+  {
+    id: "leguan-strm-faceoff",
+    server: "乐观 (STRM 云盘)",
+    show: "变脸 (1997)",
+    note: "未入库探测的 .strm 快捷方式（MediaStreams 为空），容器为 strm，文件名含内层 .mkv —— 自动保留灰底 STRM 提醒并点亮内层 MKV 等徽章",
+    stats: "--   -- fps   --",
+    mediaSource: {
+      Name: "变脸.1997 [2160p H.265 DTS-HD 5.1].mkv.(cas)",
+      Path: "/strm/movies/变脸.1997 [2160p H.265 DTS-HD 5.1].mkv.(cas).strm",
+      Protocol: "Http",
+      Container: "strm",
+      MediaStreams: []
+    }
+  }
+];
+
+let currentPack = null;
+
+function esc(s) {
+  return String(s == null ? "" : s).replace(/[&<>"']/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
+}
+
+function renderCardHtml(evalRes, server, stats, isAfter) {
+  const p = evalRes.builtinPills;
+  const pillsHtml = [];
+  if (p.resolution.visible) {
+    pillsHtml.push(`<span class="pill-res">📺 ${esc(p.resolution.text)}</span>`);
+  }
+  if (p.dynamicRange.visible) {
+    pillsHtml.push(`<span class="pill-gray">✨ ${esc(p.dynamicRange.text)}</span>`);
+  }
+  if (p.container.visible) {
+    pillsHtml.push(`<span class="pill-gray">${esc(p.container.text)}</span>`);
+  }
+  for (const b of evalRes.matchedBadges) {
+    if (b.imageURL) {
+      pillsHtml.push(`<img class="custom-badge" src="${esc(b.imageURL)}" alt="${esc(b.name)}" title="${esc(b.name)} (${esc(b.id)})" />`);
+    }
+  }
+  return `
+    <div class="ww-card ${isAfter ? "after" : ""}">
+      <div class="ww-tags">${pillsHtml.join("")}</div>
+      <div>
+        <div style="font-size:12px;color:#94a3b8;margin-top:14px;">${esc(stats)}</div>
+        <div class="ww-footer" style="margin-top:6px;">
+          <span class="ww-server">${esc(server)}</span>
+          <span>匹配 ${evalRes.matchedBadges.length} 枚自定义徽章</span>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function renderAll() {
+  if (!currentPack) return;
+  const dedup = document.getElementById("dedupToggle").checked;
+  const dedupRes = document.getElementById("dedupResToggle").checked;
+
+  const html = REPRO_CASES.map(c => {
+    const before = WWBadgeMatcher.evaluateMediaSource(c.mediaSource, currentPack, {
+      includeStreams: false,
+      deduplicatePills: false
+    });
+    const after = WWBadgeMatcher.evaluateMediaSource(c.mediaSource, currentPack, {
+      includeStreams: true,
+      deduplicatePills: dedup,
+      deduplicateResolution: dedupRes
+    });
+    return `
+      <div class="case-block">
+        <div class="case-head">
+          <span class="case-title">${esc(c.show)} · ${esc(c.server)}</span>
+          <span class="case-note">${esc(c.note)}</span>
+        </div>
+        <div class="compare-grid">
+          <div>
+            <div class="col-label col-before">
+              <span>Before：仅匹配 MediaSource.Name（未去重）</span>
+              <span>${before.matchedBadges.length} 枚徽章</span>
+            </div>
+            ${renderCardHtml(before, c.server, c.stats, false)}
+            <div class="haystack-box"><span class="k">输入串：</span>${esc(before.haystack)}</div>
+          </div>
+          <div>
+            <div class="col-label col-after">
+              <span>After：合成流信息 + 原子探针自动去重</span>
+              <span>${after.matchedBadges.length} 枚徽章</span>
+            </div>
+            ${renderCardHtml(after, c.server, c.stats, true)}
+            <div class="haystack-box"><span class="k">合成串：</span>${esc(after.haystack)}</div>
+          </div>
+        </div>
+        <details>
+          <summary>查看原始 Emby MediaSource JSON</summary>
+          <pre>${esc(JSON.stringify(c.mediaSource, null, 2))}</pre>
+        </details>
+      </div>
+    `;
+  }).join("");
+  document.getElementById("casesMount").innerHTML = html;
+  renderSandbox();
+}
+
+function renderSandbox() {
+  if (!currentPack) return;
+  const raw = document.getElementById("sandboxInput").value;
+  const mount = document.getElementById("sandboxMount");
+  try {
+    const ms = JSON.parse(raw);
+    const dedup = document.getElementById("dedupToggle").checked;
+    const dedupRes = document.getElementById("dedupResToggle").checked;
+    const before = WWBadgeMatcher.evaluateMediaSource(ms, currentPack, { includeStreams: false, deduplicatePills: false });
+    const after = WWBadgeMatcher.evaluateMediaSource(ms, currentPack, { includeStreams: true, deduplicatePills: dedup, deduplicateResolution: dedupRes });
+    mount.innerHTML = `
+      <div class="compare-grid">
+        <div>
+          <div class="col-label col-before"><span>Before（仅 Name）</span><span>${before.matchedBadges.length} 枚</span></div>
+          ${renderCardHtml(before, "自定义测试源", "实时预览", false)}
+          <div class="haystack-box"><span class="k">输入串：</span>${esc(before.haystack)}</div>
+        </div>
+        <div>
+          <div class="col-label col-after"><span>After（Name + MediaStreams + 探针去重）</span><span>${after.matchedBadges.length} 枚</span></div>
+          ${renderCardHtml(after, "自定义测试源", "实时预览", true)}
+          <div class="haystack-box"><span class="k">合成串：</span>${esc(after.haystack)}</div>
+        </div>
+      </div>
+    `;
+  } catch (e) {
+    mount.innerHTML = `<div style="color:#fca5a5;font-size:13px;">JSON 格式错误：${esc(e.message)}</div>`;
+  }
+}
+
+async function loadPack(url) {
+  const pill = document.getElementById("statusPill");
+  pill.textContent = "加载中...";
+  try {
+    const resp = await fetch(url);
+    if (!resp.ok) throw new Error("HTTP " + resp.status);
+    currentPack = await resp.json();
+    const n = Array.isArray(currentPack.filters) ? currentPack.filters.length : 0;
+    const g = Array.isArray(currentPack.groups) ? currentPack.groups.length : 0;
+    pill.textContent = `已加载：${n} 枚徽章 · ${g} 个分组`;
+    renderAll();
+  } catch (e) {
+    pill.textContent = "加载失败：" + e.message;
+  }
+}
+
+document.getElementById("sandboxInput").value = JSON.stringify(REPRO_CASES[0].mediaSource, null, 2);
+document.getElementById("packSelect").addEventListener("change", e => loadPack(e.target.value));
+document.getElementById("loadBtn").addEventListener("click", () => {
+  const u = document.getElementById("customUrl").value.trim() || document.getElementById("packSelect").value;
+  loadPack(u);
+});
+document.getElementById("dedupToggle").addEventListener("change", renderAll);
+document.getElementById("dedupResToggle").addEventListener("change", renderAll);
+document.getElementById("sandboxInput").addEventListener("input", renderSandbox);
+
+loadPack(document.getElementById("packSelect").value);
+</script>
+</body>
+</html>
